@@ -1,0 +1,266 @@
+:root {
+  --color-bg: #fff;
+  --color-text: #202124;
+  --color-footer-bg: #f2f2f2;
+  --color-footer-border: #e4e4e4;
+  --color-footer-text: #70757a;
+  --color-search-border: #dfe1e5;
+  --color-btn-bg: #f8f9fa;
+  --color-btn-text: #3c4043;
+  --color-btn-hover-border: #dadce0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: arial, sans-serif;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.site-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 16px 0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 0 8px;
+  line-height: 40px;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background: rgba(60,64,67,.08);
+}
+
+.apps-btn svg path {
+  fill: #5f6368;
+}
+
+.sign-in-btn {
+  display: inline-block;
+  background: #1a73e8;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 23px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+.sign-in-btn:hover {
+  background: #1765cc;
+  box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+
+/* ── Main ── */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  margin-top: -60px;
+}
+
+/* ── Logo ── */
+.logo-wrap {
+  margin-bottom: 28px;
+}
+
+.google-logo {
+  width: 272px;
+  height: 92px;
+}
+
+/* ── Search ── */
+.search-form {
+  width: 100%;
+  max-width: 584px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-search-border);
+  border-radius: 24px;
+  padding: 0 8px 0 14px;
+  height: 44px;
+  gap: 4px;
+  background: #fff;
+  transition: box-shadow 0.2s;
+}
+
+.search-box:hover,
+.search-box:focus-within {
+  box-shadow: 0 1px 6px rgba(32,33,36,.28);
+  border-color: rgba(223,225,229,0);
+}
+
+.search-icon {
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--color-text);
+  background: transparent;
+  min-width: 0;
+}
+
+.search-right-icons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Search buttons ── */
+.search-buttons {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.search-btn {
+  background: var(--color-btn-bg);
+  border: 1px solid var(--color-btn-bg);
+  border-radius: 4px;
+  color: var(--color-btn-text);
+  font-size: 14px;
+  padding: 0 16px;
+  height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-btn:hover {
+  border-color: var(--color-btn-hover-border);
+  box-shadow: 0 1px 1px rgba(0,0,0,.1);
+}
+
+/* ── Language hint ── */
+.language-hint {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.language-hint a {
+  color: #1a0dab;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.language-hint a:hover {
+  text-decoration: underline;
+}
+
+/* ── Footer ── */
+.site-footer {
+  background: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  font-size: 14px;
+  border-top: 1px solid var(--color-footer-border);
+}
+
+.footer-top {
+  padding: 15px 24px;
+  border-bottom: 1px solid var(--color-footer-border);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 24px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-left,
+.footer-right {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom a {
+  color: var(--color-footer-text);
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .google-logo {
+    width: 192px;
+    height: 65px;
+  }
+
+  .main-content {
+    margin-top: -40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-left,
+  .footer-right {
+    justify-content: center;
+  }
+}
