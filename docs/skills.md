@@ -1,69 +1,69 @@
-# 利用 Skill / MCP / Plugin
+# Skills, MCP servers, and plugins
 
-web-kage で活用する Claude Code 拡張のメモ。下記コマンドはすべて、本リポジトリのルート `/Users/gam0184/workspaces/me/web-kage` で実行する想定。
+This document lists the Claude Code extensions used by web-kage and how to install them. Run all install commands inside this repository (`/Users/gam0184/workspaces/me/web-kage`).
 
-## 概観
+## Overview
 
-| 種類 | 名称 | 状態 | 設定ファイル |
-|------|------|------|------------|
-| Project skill | `clone-website-vanilla` | 同梱済 | [.claude/skills/clone-website-vanilla/SKILL.md](../.claude/skills/clone-website-vanilla/SKILL.md) |
-| MCP server | Swiper MCP | `.mcp.json` で project scope に登録済 | [.mcp.json](../.mcp.json) |
-| Plugin (skill bundle) | Cloudflare skills | 要 install (下記コマンド) | – |
-| Plugin (skill bundle) | GSAP skills | 要 install (下記コマンド) | – |
+| Type | Name | State | Config file |
+|------|------|-------|-------------|
+| Project skill | `clone-website-vanilla` | bundled in this repo | [.claude/skills/clone-website-vanilla/SKILL.md](../.claude/skills/clone-website-vanilla/SKILL.md) |
+| MCP server | Swiper MCP | registered (project scope) | [.mcp.json](../.mcp.json) |
+| Plugin | Cloudflare skills | install on demand (see below) | – |
+| Plugin | GSAP skills | install on demand (see below) | – |
 
 ## 1. clone-website-vanilla (project skill)
 
-- 場所: [.claude/skills/clone-website-vanilla/SKILL.md](../.claude/skills/clone-website-vanilla/SKILL.md)
-- Claude Code が project を開いたタイミングで自動で読み込まれる
-- URL を渡してクローンを依頼すると、本プロジェクトのルール (HTML/CSS/JS のみ、`sites/<slug>/`、PR + /security-review) に沿って実行される
-- 元ネタ: <https://github.com/JCodesMore/ai-website-cloner-template> (MIT) — Next.js 前提の部分は採用せず、ワークフローのみ vanilla 向けに翻案
+- Location: [.claude/skills/clone-website-vanilla/SKILL.md](../.claude/skills/clone-website-vanilla/SKILL.md)
+- Auto-loaded by Claude Code when this project is opened.
+- Trigger: pass a URL and ask Claude to clone it. The skill follows web-kage's rules (HTML/CSS/JS only, `sites/<slug>/`, PR + `/security-review`).
+- Origin: adapted from [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) (MIT). The Next.js scaffold is intentionally **not** used — only the workflow logic was kept and rewritten for vanilla HTML/CSS/JS.
 
 ## 2. Swiper MCP (project scope)
 
-- 公式: <https://swiperjs.com/swiper-mcp>
-- 役割: Swiper のオプション・API 仕様を Claude が直接参照できる
-- 設定: 本リポジトリの [.mcp.json](../.mcp.json) に http transport で登録済 (project scope)
-- 初回利用時 Claude Code が trust 確認を出すので承認すること
-- CLI で確認したい場合:
+- Reference: <https://swiperjs.com/swiper-mcp>
+- Purpose: gives Claude direct access to Swiper's options and API surface.
+- Already configured in this repo's [.mcp.json](../.mcp.json) over HTTP transport (project scope).
+- The first time Claude Code starts in this repo it will ask you to trust the server — approve it.
+- Verify from a shell:
   ```bash
   claude mcp list
   ```
 
-## 3. Cloudflare 公式 skills (plugin)
+## 3. Cloudflare official skills (plugin)
 
-- リポジトリ: <https://github.com/cloudflare/skills> (Apache-2.0)
-- 役割: Workers / Pages / D1 / R2 / KV / Workers AI などの最新ガイドを Claude に与える + slash command + 公式 MCP server
-- インストール (Claude Code 内で実行):
+- Repo: <https://github.com/cloudflare/skills> (Apache-2.0)
+- Purpose: brings Workers / Pages / D1 / R2 / KV / Workers AI knowledge into Claude, plus slash commands and Cloudflare's official MCP servers.
+- Install (run inside Claude Code):
   ```
   /plugin marketplace add cloudflare/skills
   /plugin install cloudflare@cloudflare
   ```
-- 関連 slash command:
+- Slash commands provided:
   - `/cloudflare:build-agent`
   - `/cloudflare:build-mcp`
-- 補足: server logic を実装する site でのみ実利用する。静的クローンには不要。
+- When to actually use it: only on sites that need server logic. Static clones don't need it.
 
 ## 4. GSAP skills (plugin)
 
-- リポジトリ: <https://github.com/greensock/gsap-skills> (MIT)
-- 役割: GSAP / Timeline / ScrollTrigger / 各 plugin の正しい書き方を Claude に与える
-- インストール (Claude Code 内で実行):
+- Repo: <https://github.com/greensock/gsap-skills> (MIT)
+- Purpose: teaches Claude correct GSAP / Timeline / ScrollTrigger / plugin usage.
+- Install (run inside Claude Code):
   ```
   /plugin marketplace add greensock/gsap-skills
   ```
-  もしくは agent-agnostic CLI:
+  Or with the agent-agnostic CLI:
   ```bash
   npx skills add https://github.com/greensock/gsap-skills
   ```
 
 ## 5. /security-review
 
-- PR 作成後に必ず実行する slash command
-- Claude Code 標準提供 (`/security-review`)
-- 提供元 plugin の確認は `claude plugin list` または `/plugin` UI で
+- Built-in slash command provided by Claude Code (or the Cloudflare/security plugin, depending on your environment).
+- Required by web-kage's workflow on every PR.
+- If unsure where it comes from in your install, run `/plugin` and check the plugin list.
 
-## 利用ルール
+## House rules
 
-- アニメーション関連は GSAP skills の指針に沿って実装
-- スライダーは Swiper MCP のドキュメントを参照しつつ最小構成で
-- Cloudflare Pages Functions を書く際は Cloudflare skills を有効にして `/cloudflare:*` 経由で雛形を取得
+- For animations, follow the GSAP skills' guidance.
+- For carousels, defer to the Swiper MCP and keep the configuration minimal.
+- When writing Cloudflare Pages Functions, enable the Cloudflare skills plugin and use `/cloudflare:*` to scaffold.

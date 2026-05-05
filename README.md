@@ -1,45 +1,58 @@
 # web-kage
 
-あらゆる Website のクローンを HTML / CSS / 素の JavaScript のみで再現していくモノレポ。
+A template monorepo for cloning any website using **only HTML, CSS, and vanilla JavaScript** — driven by Claude Code.
 
-## ディレクトリ構成
+> Designed for engineers and non-engineers alike. You give a URL; the agent does the heavy lifting and ships a static site.
+
+## Repository layout
 
 ```
 web-kage/
-├── sites/                # 各クローンサイトを配置
-├── templates/starter/    # 新規クローン作成時のひな形
-└── docs/                 # スキル / Cloudflare Pages 等の運用メモ
+├── sites/                # One folder per cloned site
+├── templates/starter/    # Boilerplate copied when starting a new clone
+└── docs/                 # Notes on skills, MCP servers, Cloudflare deployment
 ```
 
-## 新規クローンの追加手順
+## Cloning a website (the easy way)
+
+Inside Claude Code, just say:
+
+> "Clone https://example.com"
+
+The bundled `clone-website-vanilla` skill takes it from there: it copies `templates/starter/` into `sites/<slug>/`, recreates the design with HTML/CSS/JS, opens a PR, and runs the security review.
+
+## Cloning a website (manual steps, if you want them)
 
 ```bash
-# 1. branch を切る
+# 1. Create a branch
 git checkout -b feat/clone-<site-name>
 
-# 2. ひな形をコピー
+# 2. Copy the starter into a new site folder
 cp -r templates/starter sites/<site-name>
 
-# 3. ローカルでプレビュー
+# 3. Preview locally
 cd sites/<site-name> && python3 -m http.server 8080
+# → open http://localhost:8080
 
-# 4. PR 作成
+# 4. Open a pull request
 git push -u origin feat/clone-<site-name>
-gh pr create
+gh pr create --fill
 
-# 5. Claude Code 上で security-review を実行
+# 5. In Claude Code, run the security review
 #    /security-review
 
-# 6. 指摘を反映してから merge
+# 6. Address any findings, then merge
 ```
 
-## 技術スタック
+## Tech stack (kept intentionally simple)
 
-- **HTML / CSS / 素の JavaScript** のみ
-- アニメーション: [GSAP](https://gsap.com/) (CDN)
-- スライダー: [Swiper](https://swiperjs.com/) (CDN)
-- server logic が必要な場合のみ [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) を当該サイト配下の `functions/` に置く
+- **HTML / CSS / vanilla JavaScript** only.
+- Animations: [GSAP](https://gsap.com/) via CDN.
+- Carousels: [Swiper](https://swiperjs.com/) via CDN.
+- Server logic (only when truly needed): [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) under the site's own `functions/` folder.
 
-## 利用 Skill / MCP
+No build step. No `node_modules/`. No bundlers. Open `index.html` and it works.
 
-[docs/skills.md](docs/skills.md) を参照。
+## Skills, MCP, and plugins
+
+See [docs/skills.md](docs/skills.md) for the list and install commands.

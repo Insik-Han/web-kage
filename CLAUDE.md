@@ -1,37 +1,48 @@
-# web-kage プロジェクトルール
+# web-kage — Project rules for Claude Code
 
-このリポジトリは **Website をクローンして学習するためのモノレポ**。Claude Code は以下のルールを必ず守って作業すること。
+This repository is a **template monorepo for cloning websites**. It is designed to be approachable by **non-engineers** (designers, students, hobbyists) as well as engineers — so the agent should do as much of the heavy lifting as possible and never assume framework knowledge.
 
-## 技術スタック (厳守)
+## Audience
 
-- **HTML / CSS / 素の JavaScript** のみで実装する
-- フレームワーク (React / Vue / Svelte 等) ・トランスパイラ (TypeScript / Babel) ・バンドラ (Vite / webpack 等) は使用禁止
-- ライブラリは **CDN 経由** で読み込む。`npm install` でローカルに展開しない
-  - 推奨 CDN: [Swiper](https://swiperjs.com/), [GSAP](https://gsap.com/)
-- server logic が必要な site のみ、当該 site 配下に `functions/` ディレクトリを作り [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) で実装する
+- A user may give nothing more than a URL and "clone this site".
+- A user may not know git, npm, or any framework. Do not require them to understand build tools.
+- Default mode is: **the agent decides, the agent runs the commands, the user reviews the result.**
+- Surface a one-line preview command (`python3 -m http.server`) the user can run themselves to see progress.
 
-## ディレクトリ規約
+## Tech stack (hard rules)
 
-- 各クローンサイトは `sites/<site-name>/` に配置
-  - `<site-name>` は kebab-case (例: `apple-vision-pro`, `stripe-landing`)
-- 新規クローンは必ず `templates/starter/` をコピーして開始
-- 共通アセットを `sites/` 直下に置かない (各サイトで自己完結させる)
+- Use **HTML / CSS / vanilla JavaScript** only.
+- Do **not** use frameworks (React, Vue, Svelte, Next.js, …), transpilers (TypeScript, Babel), or bundlers (Vite, webpack, …).
+- Load libraries via **CDN `<script>` / `<link>` tags**. Never `npm install` libraries into the repo.
+  - Recommended: [Swiper](https://swiperjs.com/), [GSAP](https://gsap.com/).
+- Server logic — only when the cloned site genuinely requires it — goes into `sites/<site-name>/functions/` as [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/).
 
-## 作業フロー (厳守)
+## Directory rules
 
-1. **branch を切る** : `git checkout -b feat/clone-<site-name>` または `chore/<topic>` / `fix/<topic>`
-2. main に直接 commit しない
-3. 作業完了後 `gh pr create` で PR を作成
-4. **PR 作成後に必ず `/security-review` slash command を実行する**
-5. 指摘事項を反映してから merge
+- Each cloned site lives in `sites/<site-name>/` and is fully self-contained.
+- `<site-name>` is **kebab-case** (e.g. `apple-vision-pro`, `stripe-landing`, `linear-method`).
+- Always start a new clone by copying `templates/starter/` — never scaffold from scratch.
+- Do not create shared assets directly under `sites/`. Each site brings its own.
 
-## やらないこと
+## Workflow rules (must be followed for every change)
 
-- `.pen` ファイルの作成・編集 (Pencil 系ツールは本プロジェクト対象外)
-- 本リポジトリ外への自動 deploy (Cloudflare Pages は手動 or 各 site の README で案内)
-- 既存サイトのアセットを無断で再配布する形でのコミット (画像等は自前で用意 or プレースホルダで代替)
+1. Create a branch:
+   - `feat/clone-<site-name>` for a new clone
+   - `chore/<topic>` or `fix/<topic>` for everything else
+2. Never commit directly to `main`.
+3. When work is done, open a PR with `gh pr create`.
+4. **After the PR is open, always run `/security-review` in Claude Code.**
+5. Address findings, then merge.
 
-## 参考
+## Things to avoid
 
-- 利用 Skill / MCP / Plugin: [docs/skills.md](docs/skills.md)
-- Cloudflare Pages の使い方: [docs/cloudflare-pages.md](docs/cloudflare-pages.md)
+- Adding `package.json`, `node_modules/`, or any build config under `sites/`.
+- Inlining a framework runtime (React/Vue/Svelte) — even via CDN.
+- Committing a target site's logos, photography, or proprietary brand fonts. Reproduce layout and CSS, not the IP. Use placeholders or self-generated alternatives.
+- Auto-deploying anywhere. Cloudflare Pages deployment is documented in [docs/cloudflare-pages.md](docs/cloudflare-pages.md) and is run manually per site.
+
+## References
+
+- Skills, MCP servers, and plugins used by this repo: [docs/skills.md](docs/skills.md)
+- Cloudflare Pages deployment: [docs/cloudflare-pages.md](docs/cloudflare-pages.md)
+- Project-local clone skill: [.claude/skills/clone-website-vanilla/SKILL.md](.claude/skills/clone-website-vanilla/SKILL.md)

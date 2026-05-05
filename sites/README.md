@@ -1,19 +1,19 @@
 # sites/
 
-各クローンサイトをこのディレクトリ配下に配置する。
+One folder per cloned site lives here.
 
-## 命名規則
+## Naming
 
-- ディレクトリ名は **kebab-case**
-- 元サイトを連想できる名前にする (例: `apple-vision-pro`, `stripe-landing`, `linear-app`)
+- Folder names are **kebab-case**.
+- Pick something that recalls the original site, e.g. `apple-vision-pro`, `stripe-landing`, `linear-app`.
 
-## 追加手順
+## Adding a new clone
 
 ```bash
 git checkout -b feat/clone-<site-name>
 cp -r templates/starter sites/<site-name>
 cd sites/<site-name>
-python3 -m http.server 8080  # http://localhost:8080 で確認
+python3 -m http.server 8080  # then open http://localhost:8080
 ```
 
-詳しくはルートの [README.md](../README.md) を参照。
+See the root [README.md](../README.md) for the full workflow (PR, security review, merge).
