@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+.cache/
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
+wrangler.local.toml
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
