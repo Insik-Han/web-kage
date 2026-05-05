@@ -1,37 +1,37 @@
-# Cloudflare Pages デプロイ手順 (skill)
+# Cloudflare Pages deployment (skill)
 
-server logic が必要な site のみで使用する。基本のクローンサイト (静的) では deploy 不要。
+Use this only for sites that require server logic. A purely static clone does **not** need to be deployed — opening `index.html` (or `python3 -m http.server`) is enough.
 
-## ディレクトリ規約
+## Layout convention
 
 ```
 sites/<site-name>/
-├── index.html           # 静的アセット
+├── index.html           # static assets
 ├── styles/
 ├── scripts/
-├── functions/           # ← Pages Functions (TypeScript ではなく JS で書く)
+├── functions/           # ← Pages Functions (plain JS, no TypeScript)
 │   └── api/hello.js
-└── _routes.json         # 必要に応じて
+└── _routes.json         # optional, only if you need explicit routing
 ```
 
-## ローカル開発
+## Local development
 
 ```bash
-# wrangler を npx 経由で利用 (グローバル install しない)
+# Use wrangler via npx — do not install it globally.
 cd sites/<site-name>
 npx wrangler@latest pages dev .
 ```
 
-## デプロイ (手動)
+## Manual deployment
 
 ```bash
 cd sites/<site-name>
 npx wrangler@latest pages deploy . --project-name=<site-name>
 ```
 
-> 認証は `npx wrangler login` で都度実施。トークンはコミットしないこと (`.gitignore` で `.wrangler/` `.dev.vars` を除外済み)。
+> Authenticate with `npx wrangler login` when prompted. Tokens must never be committed; `.wrangler/` and `.dev.vars` are already excluded by `.gitignore`.
 
-## Functions の書き方
+## Writing a Function
 
 ```js
 // sites/<site-name>/functions/api/hello.js
@@ -42,4 +42,4 @@ export async function onRequest(context) {
 }
 ```
 
-詳細は <https://developers.cloudflare.com/pages/functions/> 参照。
+Reference: <https://developers.cloudflare.com/pages/functions/>
