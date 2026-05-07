@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECHO CITY — A Distorted Eden</title>
+  <meta name="description" content="ECHO CITY — a layout study cloned from miitsu.city. Atmospheric, character-driven landing page built in vanilla HTML/CSS/JS." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="#top" class="logo" aria-label="ECHO CITY">
+      <span class="logo-mark">◆</span>
+      <span class="logo-text">ECHO<br>CITY</span>
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#top">TOP</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#news">NEWS</a></li>
+        <li><a href="#movie">MOVIE</a></li>
+        <li><a href="#characters">CHARACTERS</a></li>
+        <li><a href="#discography">DISCOGRAPHY</a></li>
+        <li><a href="#goods">GOODS / EVENT</a></li>
+        <li><a href="#links">LINKS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <section class="hero" aria-label="Hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-cloud cloud-1"></div>
+        <div class="hero-cloud cloud-2"></div>
+        <div class="hero-cloud cloud-3"></div>
+        <div class="hero-skyline"></div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">A LAYOUT STUDY</p>
+        <h1 class="hero-title">
+          <span class="hero-title-line">ECHO</span>
+          <span class="hero-title-line">CITY</span>
+        </h1>
+        <p class="hero-tagline">
+          It is a distorted eden<br>
+          and the ultimate paradox.
+        </p>
+        <a href="#about" class="hero-scroll" aria-label="Scroll to About">
+          <span>SCROLL</span>
+          <span class="hero-scroll-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="section-label"><span>01</span> ABOUT</div>
+      <div class="about-inner">
+        <p class="about-lede">
+          A city without a sky.<br>
+          A song without a singer.<br>
+          A garden where the gates have been removed.
+        </p>
+        <p class="about-body">
+          ECHO CITY is a placeholder universe written for this layout study.
+          Everything you read here is generated copy. None of the characters,
+          staff names, or media in this clone are taken from the original site —
+          only the structure and visual rhythm are reproduced.
+        </p>
+      </div>
+    </section>
+
+    <section id="movie" class="movie" aria-label="Movie">
+      <div class="section-label"><span>02</span> MOVIE</div>
+      <div class="movie-frame">
+        <div class="movie-poster" role="img" aria-label="Promotional video placeholder"></div>
+        <button class="movie-play" type="button" aria-label="Play promotional video">
+          <span class="movie-play-icon" aria-hidden="true">&#9654;</span>
+          <span class="movie-play-label">PLAY</span>
+        </button>
+      </div>
+      <p class="movie-caption">PROMOTIONAL VIDEO &mdash; 00:90</p>
+    </section>
+
+    <section id="news" class="news">
+      <div class="section-label"><span>03</span> NEWS</div>
+      <ul class="news-list">
+        <li class="news-item">
+          <div class="news-meta">
+            <time datetime="2026-05-01">MAY <span>01</span> 2026</time>
+            <span class="news-cat">INFO</span>
+          </div>
+          <p class="news-text">Project schedule for May 2026 has been published.</p>
+        </li>
+        <li class="news-item">
+          <div class="news-meta">
+            <time datetime="2026-04-17">APR <span>17</span> 2026</time>
+            <span class="news-cat">MOVIE</span>
+          </div>
+          <p class="news-text">Voice drama vol. 4 through 6 are now available.</p>
+        </li>
+        <li class="news-item">
+          <div class="news-meta">
+            <time datetime="2026-04-07">APR <span>07</span> 2026</time>
+            <span class="news-cat">OTHER</span>
+          </div>
+          <p class="news-text">Costume references for five of the cast have been added.</p>
+        </li>
+        <li class="news-item">
+          <div class="news-meta">
+            <time datetime="2026-04-02">APR <span>02</span> 2026</time>
+            <span class="news-cat">INFO</span>
+          </div>
+          <p class="news-text">Project schedule for April 2026 has been published.</p>
+        </li>
+      </ul>
+      <a href="#" class="news-more">MORE NEWS &rarr;</a>
+    </section>
+
+    <section id="characters" class="characters">
+      <div class="section-label"><span>04</span> CHARACTERS</div>
+      <div class="characters-swiper swiper">
+        <div class="swiper-wrapper" id="characters-track"></div>
+      </div>
+      <div class="characters-controls">
+        <button class="char-prev" aria-label="Previous character">&larr;</button>
+        <div class="char-counter"><span id="char-current">01</span> <span class="char-counter-divider">/</span> <span id="char-total">11</span></div>
+        <button class="char-next" aria-label="Next character">&rarr;</button>
+      </div>
+    </section>
+
+    <section id="links" class="links">
+      <div class="section-label"><span>05</span> LINKS</div>
+      <ul class="links-grid">
+        <li><a href="#" aria-label="Social link 1"><span>X</span></a></li>
+        <li><a href="#" aria-label="Social link 2"><span>YT</span></a></li>
+        <li><a href="#" aria-label="Social link 3"><span>SP</span></a></li>
+        <li><a href="#" aria-label="Social link 4"><span>AM</span></a></li>
+        <li><a href="#" aria-label="Social link 5"><span>TT</span></a></li>
+        <li><a href="#" aria-label="Social link 6"><span>IG</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-credits">
+      <p class="footer-line"><span>ORIGINAL CONCEPT</span> Placeholder Studio</p>
+      <p class="footer-line"><span>WORLD &amp; SCENARIO</span> Placeholder Writer A</p>
+      <p class="footer-line"><span>DIRECTION</span> Placeholder Writer B</p>
+      <p class="footer-line"><span>CHARACTER DESIGN</span> Placeholder Artist A</p>
+      <p class="footer-line"><span>ECHO DESIGN</span> Placeholder Artist B</p>
+      <p class="footer-line"><span>DEFORMED DESIGN</span> Placeholder Artist C</p>
+      <p class="footer-line"><span>DESIGN &amp; PLANNING</span> Placeholder Studio Two</p>
+    </div>
+    <a href="#top" class="page-top" aria-label="Back to top">
+      <span aria-hidden="true">&uarr;</span>
+      <span>PAGE TOP</span>
+    </a>
+    <p class="footer-copy">&copy; 2026 ECHO CITY &mdash; layout study, not affiliated with miitsu.city.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
