@@ -31,3 +31,6 @@ wrangler.local.toml
 
 # Logs
 *.log
+
+# Playwright MCP scratch (snapshots, console logs from browser automation)
+.playwright-mcp/

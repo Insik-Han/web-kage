@@ -34,11 +34,18 @@ This repository is a **template monorepo for cloning websites**. It is designed 
 4. **After the PR is open, always run `/security-review` in Claude Code.**
 5. Address findings, then merge.
 
+## Cloning real sites & target assets
+
+The `clone-website-vanilla` skill is **pixel-perfect by default** and downloads the target site's real images, videos, fonts, and SVGs into `sites/<slug>/assets/`. This is a layout study / personal-use template — see the skill's "Acceptable use" section for the boundary.
+
+- Real assets are allowed for personal learning / template study / rebuilding sites the user owns.
+- The PR description must link the original target URL and note "layout study / personal-use clone".
+- This repo is not for phishing, impersonation, passing off another's design as your own, or violating a target site's terms of service. Don't deploy a clone publicly without the right to reuse those assets.
+
 ## Things to avoid
 
 - Adding `package.json`, `node_modules/`, or any build config under `sites/`.
 - Inlining a framework runtime (React/Vue/Svelte) — even via CDN.
-- Committing a target site's logos, photography, or proprietary brand fonts. Reproduce layout and CSS, not the IP. Use placeholders or self-generated alternatives.
 - Auto-deploying anywhere. Cloudflare Pages deployment is documented in [docs/cloudflare-pages.md](docs/cloudflare-pages.md) and is run manually per site.
 
 ## References

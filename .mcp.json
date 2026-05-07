@@ -3,6 +3,12 @@
     "swiper": {
       "type": "http",
       "url": "https://swiperjs.com/mcp"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ]
     }
   }
 }
